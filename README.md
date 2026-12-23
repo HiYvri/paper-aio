@@ -1,2 +1,52 @@
-# paper-aio
-用 Markdown 追踪实验、数据分析、组图和论文进度。A Codex skill for tracking research and manuscript decisions across sessions.
+# paper aio
+
+**让下一次论文讨论从上次的决定继续。** 一个面向科研写作的 Codex 技能，用 Markdown 记录实验设计、分析版本、图稿和论文进度。
+
+*Track experiments, analysis versions, figures and manuscript decisions across Codex sessions. The project records stay in your workspace.*
+
+## 从一张图追溯到一次实验
+
+假设你重新分析了实验 `EXP-007`，准备把 Figure 3B 改成 Figure 4A。你可以这样说：
+
+> $paper-aio 把 EXP-007 的第二版分析登记为待核对，保留第一版。图号改为 Figure 4A，列出需要同步修改的图注与正文。
+
+下次在同一个工作区打开新对话时，问：
+
+> $paper-aio 只读检查 Figure 4A 的数据来源、版本选择和未解决的问题。
+
+实验编号保持不变。图号、源数据位置、分析版本和正文引用分别记录，便于发现漏改的地方。
+
+## 安装
+
+在目标项目的根目录运行以下命令。若已有同名技能，请先检查已有内容。
+
+```sh
+git clone https://github.com/HiYvri/paper-aio.git .agents/skills/paper-aio
+```
+
+也可以下载本仓库的 ZIP，解压后将包含 [SKILL.md](SKILL.md) 和 [agents/openai.yaml](agents/openai.yaml) 的目录放到项目的 `.agents/skills/paper-aio/`。
+
+在该项目中开启对话，第一次使用时可以说：
+
+> $paper-aio 为当前论文建立项目管理文档。先保留原文件位置，沿用已有编号，无法确认的内容标为待核实。
+
+## 九份记录分别管什么
+
+| 文档 | 回答的问题 |
+| --- | --- |
+| 00 项目总览 | 研究问题是什么，下一步做什么？ |
+| 01 实验设计 | 每个实验比较什么，如何设置对照？ |
+| 02 实验进度 | 实验、分析、作图和写稿分别进展到哪里？ |
+| 03 数据分析 | 用了哪份原始数据、哪些参数和哪个版本？ |
+| 04 论文组图 | 每个分图对应哪个实验、源文件和导出版本？ |
+| 05 论文撰写 | 哪些章节已有证据支持，哪些需要更新？ |
+| 06 项目决策记录 | 为什么调整方案，哪些旧结论受到影响？ |
+| 07 参考文献 | 哪篇论文的哪段内容支持这个论点？ |
+| 08 工作日志 | 上次改了什么，接下来从哪里继续？ |
+
+## 工作方式与边界
+
+- 建档时在项目根目录合并 `AGENTS.md` 协作规则，在 `项目管理/` 中维护记录。接续任务优先读取总览、进度和近期日志。
+- 只读咨询不修改记录。需要移动文件时先取得授权，再保存路径清单并逐项校验 SHA-256。
+- 技能由 Markdown 指令和界面配置组成，依赖当前会话对工作区的访问。不会在后台监听文件，也不会自动同步不同设备的文档。
+- 发布或分享自己的项目时，先检查管理文档、样本标识和未发表数据的可见范围。
