@@ -1,4 +1,4 @@
 interface:
-  display_name: "paper aio"
-  short_description: "为论文项目建立长期记录，关联实验、数据、组图、写作和决策进度"
-  default_prompt: "用 $paper-aio 整理当前科研项目，核对数据与图稿并更新论文维护文档。"
+  display_name: "paper-aio"
+  short_description: "跨对话接续科研课题，按需维护实验、分析、图稿、写作与重要决定"
+  default_prompt: "用 $paper-aio 接续当前课题，若尚未建档，请先了解课题设计和进度再初始化。"
