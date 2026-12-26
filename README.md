@@ -10,21 +10,24 @@ paper-aio 是一个 Codex 技能，一个轻量化、可持续演进的科研项
 
 ## 安装与首次建档
 
-为每个课题准备独立的本地文件夹，将其设为 chatgpt/Codex 项目工作目录。在该目录执行以下命令。已有安装请先查看[升级说明](#升级已有项目)。
+把本项目链接 https://github.com/HiYvri/paper-aio 告诉你的 AI ，让它为你安装本技能。
 
-```sh
-git clone https://github.com/HiYvri/paper-aio.git .agents/skills/paper-aio
-```
-
-也可以下载 [Release](https://github.com/HiYvri/paper-aio/releases/latest) 的源码 ZIP，将解压后含 SKILL.md 的整个目录放在 `.agents/skills/paper-aio/`。新开对话并输入：
+随后在 chatgpt/codex 中新建一个为课题准备的项目（project），并为它指定一个独立的本地文件夹。在项目中新开对话并输入：
 
 > $paper-aio 帮我初始化这个课题。
 
 首次引导会询问课题设计与进度。直接描述或提供开题报告、阶段材料即可，也可以说“跳过提问，按现有资料建档”。回答后，即使尚无数据，也能建立九份文档，并在项目根目录合并 AGENTS.md 接续规则。预期结果和未经核实的进度会明确区分。
 
+手动安装：
+在该目录执行以下命令。已有安装请先查看[升级说明](#升级已有项目)。
+```sh
+git clone https://github.com/HiYvri/paper-aio.git .agents/skills/paper-aio
+```
+也可以下载 [Release](https://github.com/HiYvri/paper-aio/releases/latest) 的源码 ZIP，将解压后含 SKILL.md 的整个目录放在 `.agents/skills/paper-aio/`。
+
 ## 如何管理科研对话
 
-同一项目可按任务分别开对话。确认重要决定，避免同时编辑同一工程。新对话在加载项目指令且能访问技能和记录时，可直接说：
+同一项目可按任务分别开对话。新对话在加载项目指令且能访问技能和记录时，可直接说：
 
 - “只读说明当前进度和依据。” 全面接手先查总览和进度。
 - “把 EXP-007 的第二版分析登记为待核对，保留第一版。Figure 3B 改为 Figure 4A，列出需要核对的图注与正文。” 实验编号保持不变。
